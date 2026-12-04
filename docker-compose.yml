@@ -1,16 +1,14 @@
-version: '3.8'
-
 services:
-
   lxca:
-    image: lenovo/lxca:4.0.0-264
+    image: ${LXCA_IMAGE:-lenovo/lxca:4.0.0-264}
     container_name: ${CONTAINER_NAME}
+    restart: unless-stopped
     tty: true
     stop_grace_period: 60s
     volumes:
-      #bind mount example
+      # bind mount example
       # - /home/user/test:/mnt/test
-      #docker volume mount
+      # docker volume mounts
       - data:/opt/lenovo/lxca/data
       - postgresql:/var/lib/postgresql/data
       - log:/var/log
@@ -18,7 +16,6 @@ services:
       - confluent-log:/var/log/confluent
       - confluent:/var/lib/confluent
       - propconf:/opt/lenovo/lxca/bin/conf
-    # TODO depending on the use case (and the LXCA features), networking should probably be macvlan or specific port forwarding instead of host mode so it doesn't conflict with other things on the same host
     networks:
       default:
         ipv4_address: ${ADDRESS}
@@ -43,4 +40,3 @@ networks:
   default:
     name: ${NETWORKNAME}
     external: true
-    
